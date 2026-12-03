@@ -36,6 +36,7 @@ const KNOWN_ROUTES = new Set([
   "web-design-company",
   "web-design-agency",
   "lp",
+  "wholehealth",
   // Old service URLs — 308-redirected to /services/* by next.config.mjs
   "about-us",
   "get-in-touch",

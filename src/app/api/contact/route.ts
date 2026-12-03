@@ -101,6 +101,8 @@ export async function POST(request: NextRequest) {
   const isMockup = source === "free-website-mockup" || service === "Free Website Mockup";
   // Sent by SeoAuditForm on every SEO page and /free-seo-audit.
   const isAudit = service === "Free SEO Audit";
+  // StartForm on /wholehealth: $0 upfront, $75/month. They were promised a call, so it stands out.
+  const isWholehealth = source === "wholehealth";
 
   // lastName is optional: the free-mockup form sends one "Full name" field.
   const fullName = `${firstName || ""} ${lastName || ""}`.trim();
@@ -169,7 +171,7 @@ New Contact Form Submission
 Name:    ${fullName}
 Email:   ${email}
 Phone:   ${phone || "Not provided"}
-Service: ${service || "Not specified"}${business ? `\nBusiness: ${business}` : ""}${website ? `\nWebsite: ${website}` : ""}${isMockup ? "\n\n>> FREE MOCKUP REQUESTED: send a free mockup with the quote." : ""}${isAudit ? "\n\n>> FREE SEO AUDIT REQUESTED: check the website + Google listing and send the free SEO audit report." : ""}
+Service: ${service || "Not specified"}${business ? `\nBusiness: ${business}` : ""}${website ? `\nWebsite: ${website}` : ""}${isMockup ? "\n\n>> FREE MOCKUP REQUESTED: send a free mockup with the quote." : ""}${isAudit ? "\n\n>> FREE SEO AUDIT REQUESTED: check the website + Google listing and send the free SEO audit report." : ""}${isWholehealth ? "\n\n>> WHOLEHEALTH SIGN-UP: $0 upfront, $75/month. Call them to pick the day (morning call, live that evening)." : ""}
 
 Message:
 ${message}
@@ -180,7 +182,7 @@ ${message}
     await sendFormMail("CWD Website", {
       to: "dev@canadianwebdesigns.com, sales.canadianwebdesigns@gmail.com",
       replyTo: email,
-      subject: (unverified ? "[Unverified] " : "") + (isMockup ? `🎨 FREE MOCKUP REQUEST: ${fullName}${business ? ` (${business})` : ""}` : isAudit ? `🔍 FREE SEO AUDIT REQUEST: ${fullName}${website ? ` (${website})` : ""}` : source === "homepage" ? "New Message from home page" : source === "google-ads-lp" ? `🎯 ADS LEAD: ${fullName}` : `New Contact Form: ${fullName}`),
+      subject: (unverified ? "[Unverified] " : "") + (isWholehealth ? `🏥 WHOLEHEALTH SIGN-UP: ${business || fullName}` : isMockup ? `🎨 FREE MOCKUP REQUEST: ${fullName}${business ? ` (${business})` : ""}` : isAudit ? `🔍 FREE SEO AUDIT REQUEST: ${fullName}${website ? ` (${website})` : ""}` : source === "homepage" ? "New Message from home page" : source === "google-ads-lp" ? `🎯 ADS LEAD: ${fullName}` : `New Contact Form: ${fullName}`),
       text: internalEmailBody,
     }, transporter, process.env.SMTP_USER);
   } catch (err) {
@@ -190,7 +192,10 @@ ${message}
 
   // 3. AI-generated auto-reply, awaited so the serverless function doesn't exit before it sends
   if (!looksLikeBot) {
-    const aiBody = await generateAiReply(firstName, service || "", message);
+    // The member offer has fixed terms, so its reply is fixed words and never a model's.
+    const aiBody = isWholehealth
+      ? `Hi ${firstName},\n\nThanks, we have your request${business ? ` for ${business}` : ""}. We'll call you to pick the day. On that day we talk in the morning, build while you work, and look at your new website together in the evening.\n\nThe member price is $0 upfront and $75 a month plus HST. That covers the design, hosting, your domain and updates.\n\nQuestions before then? Call 647-689-6069 or reply to this email.\n\nThe Canadian Web Designs Team`
+      : await generateAiReply(firstName, service || "", message);
     if (aiBody) {
       try {
         await sendFormMail("Canadian Web Designs", {

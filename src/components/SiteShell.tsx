@@ -12,6 +12,10 @@ export default function SiteShell({ children, awards }: { children: React.ReactN
   const pathname = usePathname();
   const isLp = pathname?.startsWith("/lp");
 
+  // The member page and its sample pharmacy sites bring their own header and footer, and a
+  // sample must not wear our chat and call buttons.
+  if (pathname?.startsWith("/wholehealth")) return <main className="flex-1 min-h-screen">{children}</main>;
+
   if (isLp) {
     return (
       <>
