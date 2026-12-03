@@ -21,7 +21,8 @@ const PHARMACY_SITES = process.env.PHARMACY_SITES || "https://pharmacy-sites-gam
 const nextConfig = {
   env: { PHARMACY_SITES },
   async rewrites() {
-    return ["/wh-app", ...["site", "manage", "r", "api"].map((p) => `/wholehealth/${p}`)].map((p) => ({ source: `${p}/:path*`, destination: `${PHARMACY_SITES}${p}/:path*` }));
+    // :path+ and not :path*: with nothing after it, :path* sends on a trailing slash that the other app redirects away again.
+    return ["/wh-app/:path+", "/wholehealth/manage", ...["site", "manage", "r", "api"].map((p) => `/wholehealth/${p}/:path+`)].map((source) => ({ source, destination: PHARMACY_SITES + source }));
   },
   images: {
     formats: ["image/avif", "image/webp"],
