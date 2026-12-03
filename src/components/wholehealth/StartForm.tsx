@@ -40,7 +40,7 @@ export default function StartForm() {
         body: JSON.stringify({
           firstName: cut < 0 ? name : name.slice(0, cut), lastName: cut < 0 ? "" : name.slice(cut + 1),
           email: f.email, phone: f.phone, business: f.store, service: "Wholehealth Member Website", source: "wholehealth",
-          message: `Wholehealth member website: $0 upfront, $75/month plus HST.\nBest time to call: ${f.when}${slug ? `\nSample they saw: canadianwebdesigns.ca/wholehealth/preview/${slug}` : ""}${f.note.trim() ? `\n\n${f.note.trim()}` : ""}`,
+          message: `Wholehealth member website: $0 upfront, $75/month plus tax.\nBest time to call: ${f.when}${slug ? `\nSample they saw: canadianwebdesigns.ca/wholehealth/preview/${slug}` : ""}${f.note.trim() ? `\n\n${f.note.trim()}` : ""}`,
           recaptchaToken, _hp,
         }),
       });
@@ -68,7 +68,7 @@ export default function StartForm() {
       <label htmlFor={`${uid}o`}>Anything we should know? (optional)</label><textarea id={`${uid}o`} rows={2} value={f.note} onChange={set("note")} maxLength={1000} />
       <button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending" : "Pick My Day"}</button>
       {status === "error" && <p className="wm-err" role="alert">That didn&apos;t go through. Please call 647-689-6069.</p>}
-      <p className="wm-small">No payment now. Prices in Canadian dollars, plus HST.</p>
+      <p className="wm-small">No payment now. Prices in Canadian dollars, plus tax.</p>
     </form>
   );
 }

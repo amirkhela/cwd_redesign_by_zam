@@ -194,7 +194,7 @@ ${message}
   if (!looksLikeBot) {
     // The member offer has fixed terms, so its reply is fixed words and never a model's.
     const aiBody = isWholehealth
-      ? `Hi ${firstName},\n\nThanks, we have your request${business ? ` for ${business}` : ""}. We'll call you to pick the day. On that day we talk in the morning, build while you work, and look at your new website together in the evening.\n\nThe member price is $0 upfront and $75 a month plus HST. That covers the design, hosting, your domain and updates.\n\nQuestions before then? Call 647-689-6069 or reply to this email.\n\nThe Canadian Web Designs Team`
+      ? `Hi ${firstName},\n\nThanks, we have your request${business ? ` for ${business}` : ""}. We'll call you to pick the day. On that day we talk in the morning, build while you work, and look at your new website together in the evening.\n\nThe member price is $0 upfront and $75 a month plus tax. That covers the design, hosting, your domain and updates.\n\nQuestions before then? Call 647-689-6069 or reply to this email.\n\nThe Canadian Web Designs Team`
       : await generateAiReply(firstName, service || "", message);
     if (aiBody) {
       try {

@@ -7,7 +7,7 @@ import { getConfig, reviewCountPlus } from "@/lib/client-config";
 
 const config = getConfig();
 const title = "Pharmacy Websites For Wholehealth Members | Canadian Web Designs";
-const description = "Type your pharmacy's name and see your new website. $0 upfront, $75 a month all-in plus HST, live the same day.";
+const description = "Type your pharmacy's name and see your new website. $0 upfront, $75 a month all-in plus tax, live the same day.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -55,7 +55,7 @@ export default function WholehealthPage() {
           <div><b>1 Day</b><span>from call to live</span></div>
         </div>
         <ul className="wm-list">{INCLUDED.map(([i, t]) => <li key={t}><Icon name={i} />{t}</li>)}</ul>
-        <p className="wm-small">Prices in Canadian dollars, plus HST.</p>
+        <p className="wm-small">Prices in Canadian dollars, plus tax.</p>
       </div></section>
 
       <section className="wm-day"><div className="wm-wrap">

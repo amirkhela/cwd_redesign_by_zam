@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = await find(params.slug);
   if (!s) return { title: { absolute: "Sample Pharmacy Website | Canadian Web Designs" } };
   const title = `${s.name}: Sample Website | Canadian Web Designs`;
-  const description = `See a sample website for ${s.name} in ${s.city}. $0 upfront, $75 a month plus HST.`;
+  const description = `See a sample website for ${s.name} in ${s.city}. $0 upfront, $75 a month plus tax.`;
   return { title: { absolute: title }, description, alternates: { canonical: `/wholehealth/preview/${s.slug}` }, openGraph: { title, description, url: `/wholehealth/preview/${s.slug}` }, twitter: { title, description } };
 }
 
