@@ -14,8 +14,15 @@ function withSlashTwins(rules) {
   return out;
 }
 
+// The Wholehealth stores' websites are their own app: drafts, our team's editor, the store's request page.
+const PHARMACY_SITES = process.env.PHARMACY_SITES || "https://pharmacy-sites-gamma.vercel.app";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { PHARMACY_SITES },
+  async rewrites() {
+    return ["/wh-app", ...["site", "manage", "r", "api"].map((p) => `/wholehealth/${p}`)].map((p) => ({ source: `${p}/:path*`, destination: `${PHARMACY_SITES}${p}/:path*` }));
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],

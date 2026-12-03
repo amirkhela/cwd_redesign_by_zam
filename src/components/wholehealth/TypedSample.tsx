@@ -37,7 +37,7 @@ export default function TypedSample() {
     <div className="wh-typed">
       <form onSubmit={(e) => { e.preventDefault(); saveTyped(t); setDone(true); window.scrollTo(0, 0); }}>
         <h1>Tell Us About Your Store</h1>
-        <p>We&apos;ll draw your sample site from this. It stays in your browser.</p>
+        <p>We&apos;ll draw your sample site from this. It stays in your browser unless you sign up.</p>
         <label>Pharmacy name<input required autoFocus value={t.name} onChange={set("name")} maxLength={48} autoComplete="organization" /></label>
         <label>Town or city<input required value={t.city} onChange={set("city")} maxLength={40} autoComplete="address-level2" /></label>
         <label>Street address (optional)<input value={t.street} onChange={set("street")} maxLength={80} autoComplete="street-address" /></label>

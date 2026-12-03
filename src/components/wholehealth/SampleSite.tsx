@@ -3,12 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Storefront from "./Storefront";
 import Icon from "./icons";
+import { readLogo, saveLogo, shrink } from "./tried";
 import { SERVICES, DAYS, clockText, openNow, type Store } from "@/lib/wholehealth";
 
 /**
  * One pharmacy's sample website. Rules that must hold:
  *  - Everything about the store is what the public store finder lists, or what the visitor typed.
  *  - The refill / transfer forms are a DEMO: nothing typed here leaves the browser.
+ *  - A look is counted as "somebody saw this store's sample today". Nothing about the visitor is sent.
  *  - The bar at the bottom always says it is a sample and not the pharmacy's real site.
  */
 export const ACCENTS: { key: string; label: string; hex: string; tint: string }[] = [
@@ -41,6 +43,7 @@ function headline(s: Store) {
 export default function SampleSite({ store, startHref }: { store: Store; startHref: string }) {
   const [accent, setAccent] = useState(() => firstAccent(store.slug));
   const [logo, setLogo] = useState("");
+  const [bad, setBad] = useState(false);
   const [now, setNow] = useState<ReturnType<typeof openNow>>(null);
   const [night, setNight] = useState(false);
   const [tab, setTab] = useState<"refill" | "transfer">("refill");
@@ -59,9 +62,24 @@ export default function SampleSite({ store, startHref }: { store: Store; startHr
     look();
     const c = ACCENTS.find((a) => a.key === new URLSearchParams(window.location.search).get("colour"));
     if (c) setAccent(c);
+    setLogo(readLogo(store.slug));
     const t = setInterval(look, 60000);
     return () => clearInterval(t);
   }, [store]);
+
+  // Four seconds in view is a look. One a day per store in this browser.
+  useEffect(() => {
+    const key = `wh-seen-${store.slug}`, day = new Date().toDateString();
+    let seconds = 0;
+    try { if (navigator.webdriver || localStorage.getItem(key) === day) return; } catch { /* private mode */ }
+    const t = setInterval(() => {
+      if (document.hidden || ++seconds < 4) return;
+      clearInterval(t);
+      try { localStorage.setItem(key, day); } catch { /* private mode */ }
+      fetch("/wholehealth/api/seen", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug: store.slug }) }).catch(() => {});
+    }, 1000);
+    return () => clearInterval(t);
+  }, [store.slug]);
 
   function pick(a: (typeof ACCENTS)[number]) {
     setAccent(a);
@@ -70,10 +88,12 @@ export default function SampleSite({ store, startHref }: { store: Store; startHr
     window.history.replaceState(window.history.state, "", url);
   }
 
-  function tryLogo(e: React.ChangeEvent<HTMLInputElement>) {
+  async function tryLogo(e: React.ChangeEvent<HTMLInputElement>) {
     const img = e.target.files?.[0];
-    if (!img || !img.type.startsWith("image/")) return;
-    setLogo((old) => { if (old) URL.revokeObjectURL(old); return URL.createObjectURL(img); });
+    if (!img) return;
+    const url = await shrink(img);
+    setBad(!url);
+    if (url) { setLogo(url); saveLogo(store.slug, url); }
   }
 
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => { setSent(false); setF((x) => ({ ...x, [k]: e.target.value })); };
@@ -90,7 +110,7 @@ export default function SampleSite({ store, startHref }: { store: Store; startHr
         <div className="wh-wrap wh-top-in">
           <a href="#top" className="wh-brand">
             {logo
-              // eslint-disable-next-line @next/next/no-img-element -- a picture from the visitor's own device, never uploaded
+              // eslint-disable-next-line @next/next/no-img-element -- a picture from the visitor's own device; we get it only if they sign up
               ? <img src={logo} alt={`${store.brand} logo`} className="wh-logo" />
               : <><span className="wh-mono" aria-hidden="true">{initials(store.brand)}</span><span className="wh-name">{store.brand}</span></>}
           </a>
@@ -193,7 +213,7 @@ export default function SampleSite({ store, startHref }: { store: Store; startHr
 
       <footer className="wh-foot"><div className="wh-wrap">
         <b>{store.brand}</b>
-        <p>Sample made by Canadian Web Designs. It is not this pharmacy&apos;s real website and takes no requests. {store.slug === "your-pharmacy" ? "The details are the ones you typed, and they stay in this browser." : "Store details come from Wholehealth Pharmacy Partners' public store finder."}</p>
+        <p>Sample made by Canadian Web Designs. It is not this pharmacy&apos;s real website and takes no requests. {store.slug === "your-pharmacy" ? "The details are the ones you typed. They stay in this browser unless you sign up." : "Store details come from Wholehealth Pharmacy Partners' public store finder."}</p>
       </div></footer>
 
       <aside className={`wh-bar ${look ? "look" : ""}`} aria-label="About this sample">
@@ -203,10 +223,10 @@ export default function SampleSite({ store, startHref }: { store: Store; startHr
           <div className="wh-sw" role="group" aria-label="Try a colour">
             {ACCENTS.map((a) => <button key={a.key} type="button" aria-label={a.label} title={a.label} aria-pressed={a.key === accent.key} style={{ background: a.hex }} onClick={() => pick(a)} />)}
           </div>
-          <button type="button" className="wh-try" onClick={() => file.current?.click()}>Try Your Logo</button>
+          <button type="button" className="wh-try" onClick={() => file.current?.click()}>{bad ? "Use A PNG Or JPG" : "Try Your Logo"}</button>
           <input ref={file} type="file" accept="image/*" hidden onChange={tryLogo} />
         </div>
-        <a className="wh-get" href={startHref}>Get This Site<small>$0 upfront, $75/month</small></a>
+        <a className="wh-get" href={startHref.replace("#", `&colour=${accent.key}#`)}>Get This Site<small>$0 upfront, $75/month</small></a>
       </aside>
     </div>
   );

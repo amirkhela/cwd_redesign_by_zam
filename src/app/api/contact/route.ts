@@ -164,6 +164,25 @@ export async function POST(request: NextRequest) {
     website,
   ]).catch((err) => console.error("Sheet log failed:", err));
 
+  // Wholehealth: the pharmacy websites app builds the store's real site from the sample they saw. It never holds up the lead email.
+  let built = "\nBuild their website here: https://canadianwebdesigns.ca/wholehealth/manage";
+  let hasLogo = false;
+  const wh = body.wh ?? {};
+  if (isWholehealth && !unverified && (wh.slug || wh.typed)) {
+    try {
+      const res = await fetch(`${process.env.PHARMACY_SITES}/wholehealth/api/new`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${process.env.WH_SITES_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: wh.slug, typed: wh.typed, colour: wh.colour, logo: wh.logo, signup: { name: fullName, email, phone, when: wh.when, note: wh.note } }),
+        signal: AbortSignal.timeout(6000),
+      });
+      if (!res.ok) throw new Error(`answered ${res.status}`);
+      const site = await res.json();
+      hasLogo = site.isNew && !!wh.logo;
+      built = `\n${site.isNew ? "Their website is built" : "They already have a website"}. See it: ${site.draft}\nEdit it: ${site.edit}`;
+    } catch (err) { console.error("Wholehealth site not built:", err); }
+  }
+
   const internalEmailBody = `
 New Contact Form Submission
 ===========================
@@ -171,7 +190,7 @@ New Contact Form Submission
 Name:    ${fullName}
 Email:   ${email}
 Phone:   ${phone || "Not provided"}
-Service: ${service || "Not specified"}${business ? `\nBusiness: ${business}` : ""}${website ? `\nWebsite: ${website}` : ""}${isMockup ? "\n\n>> FREE MOCKUP REQUESTED: send a free mockup with the quote." : ""}${isAudit ? "\n\n>> FREE SEO AUDIT REQUESTED: check the website + Google listing and send the free SEO audit report." : ""}${isWholehealth ? "\n\n>> WHOLEHEALTH SIGN-UP: $0 upfront, $75/month. Call them to pick the day (morning call, live that evening)." : ""}
+Service: ${service || "Not specified"}${business ? `\nBusiness: ${business}` : ""}${website ? `\nWebsite: ${website}` : ""}${isMockup ? "\n\n>> FREE MOCKUP REQUESTED: send a free mockup with the quote." : ""}${isAudit ? "\n\n>> FREE SEO AUDIT REQUESTED: check the website + Google listing and send the free SEO audit report." : ""}${isWholehealth ? "\n\n>> WHOLEHEALTH SIGN-UP: $0 upfront, $75/month. Call them to pick the day (morning call, live that evening)." + built : ""}
 
 Message:
 ${message}
@@ -226,5 +245,5 @@ ${message}
     sendSms(phone, `Hi ${firstName}! Thanks for reaching out to Canadian Web Designs. We received your message and will get back to you within 24 hours. Questions? Call us: 647-689-6069`).catch(() => {});
   }
 
-  return NextResponse.json({ success: true, counted: !unverified });
+  return NextResponse.json({ success: true, counted: !unverified, logo: hasLogo });
 }
