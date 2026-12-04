@@ -66,8 +66,8 @@ export default function WholehealthPage() {
       <section id="start" className="wm-start"><div className="wm-wrap wm-start-in">
         <div className="wm-who">
           <Image src="/images/amir-portrait.png" alt="Amir Khela, pharmacist and owner of Canadian Web Designs" width={200} height={214} />
-          <h2>Made By A Pharmacist Who Owns A Pharmacy</h2>
-          <p>Canadian Web Designs is run by Amir Khela. He is a pharmacist and owns a pharmacy, so you won&apos;t have to explain what a transfer is.</p>
+          <h2>Made By A Pharmacist Who Understands Pharmacy</h2>
+          <p>Canadian Web Designs is run by Amir Khela. He is a pharmacist, so you won&apos;t have to explain what a transfer is.</p>
           <p className="wm-rate"><span aria-hidden="true">★★★★★</span> {config.rating} on Google from {reviewCountPlus(config.reviewCount)} reviews</p>
         </div>
         <div><h2 className="wm-h">Pick Your Day</h2><StartForm /></div>
