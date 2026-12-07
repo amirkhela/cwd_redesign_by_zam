@@ -11,6 +11,7 @@ import { SERVICES, DAYS, clockText, openNow, type Store } from "@/lib/wholehealt
  *  - Everything about the store is what the public store finder lists, or what the visitor typed.
  *  - The refill / transfer forms are a DEMO: nothing typed here leaves the browser.
  *  - A look is counted as "somebody saw this store's sample today". Nothing about the visitor is sent.
+ *  - Our own look is never the store's: opened from Amir's contact card (?from=contacts) it is sent as ours.
  *  - The bar at the bottom always says it is a sample and not the pharmacy's real site.
  */
 export const ACCENTS: { key: string; label: string; hex: string; tint: string }[] = [
@@ -67,8 +68,22 @@ export default function SampleSite({ store, startHref }: { store: Store; startHr
     return () => clearInterval(t);
   }, [store]);
 
-  // Four seconds in view is a look. One a day per store in this browser.
+  // Four seconds in view is a look. One a day per store in this browser. Never our own (suggestion
+  // 1796394901026): the link on each store's contact card in Amir's phone ends in ?from=contacts. That visit
+  // sends `ours` instead of a look, and the app marks this browser ours, so a sample opened on it later is not
+  // counted either. The tag leaves the address bar at once, so a link shared from this page is the plain one.
+  // `ours` outlives the tag, so this page never sends a look after it (React may run this twice).
+  const ours = useRef(false);
   useEffect(() => {
+    const send = (more: object) => fetch("/wholehealth/api/seen", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug: store.slug, ...more }) }).catch(() => {});
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("from") === "contacts") {
+      url.searchParams.delete("from");
+      window.history.replaceState(window.history.state, "", url);
+      ours.current = true;
+      send({ ours: true });
+    }
+    if (ours.current) return;
     const key = `wh-seen-${store.slug}`, day = new Date().toDateString();
     let seconds = 0;
     try { if (navigator.webdriver || localStorage.getItem(key) === day) return; } catch { /* private mode */ }
@@ -76,7 +91,7 @@ export default function SampleSite({ store, startHref }: { store: Store; startHr
       if (document.hidden || ++seconds < 4) return;
       clearInterval(t);
       try { localStorage.setItem(key, day); } catch { /* private mode */ }
-      fetch("/wholehealth/api/seen", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug: store.slug }) }).catch(() => {});
+      send({});
     }, 1000);
     return () => clearInterval(t);
   }, [store.slug]);
