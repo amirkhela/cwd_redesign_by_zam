@@ -53,13 +53,14 @@ const KNOWN_FAKE_ADDRESSES = [
   "support.canadianwebdesigns.ca@gmail.com",
   "info.relacion.com@gmail.com",
   "contact.canadianwebdesign.ca@gmail.com",
+  "amirkhela.canadianwebdesign.com@gmail.com",
 ];
 
 // Phone numbers printed in the scammers' email signatures (the 11th and 12th
 // fakes both signed off with "M: 800 555-0299"). Shown as plain text, never as a
 // tel: link -- the page must not help anyone dial the scammer. Add new ones as
 // they appear, written the way the signature printed them.
-const KNOWN_FAKE_PHONES = ["800 555-0299"];
+const KNOWN_FAKE_PHONES = ["800 555-0299", "800 555-0199"];
 
 // config.phone is the one source for the number; it is stored as 647-689-6069
 // and shown the way a person reads it aloud.
