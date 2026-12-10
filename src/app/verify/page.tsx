@@ -56,6 +56,7 @@ const KNOWN_FAKE_ADDRESSES = [
   "amirkhela.canadianwebdesign.com@gmail.com",
   "ahmed.canadianwebdesigns.ca@gmail.com",
   "amirkhela.canadianwebdesign@gmail.com",
+  "amirkhela@canadianwebdesign.online",
 ];
 
 // Phone numbers printed in the scammers' email signatures (the 11th and 12th
