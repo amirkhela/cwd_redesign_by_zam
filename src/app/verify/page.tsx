@@ -59,6 +59,19 @@ const KNOWN_FAKE_ADDRESSES = [
   "amirkhela@canadianwebdesign.online",
 ];
 
+// Look-alike DOMAINS that are not ours. Any email or link ending in one is fake,
+// whatever comes before the "@". The four .live names were bought together at
+// NameCheap on 2026-11-30 (within 6 s, Google Workspace mail, no website) and
+// caught by the look-alike watch; Amir confirmed 2026-12-11 that CWD never bought
+// them. Shown as plain text, never as a link.
+const KNOWN_FAKE_DOMAINS = [
+  "canadianwebdesign.online",
+  "canadianwebdesign.live",
+  "canadianwebdesigns.live",
+  "canadianwebsitedesign.live",
+  "canadianwebsitedesigns.live",
+];
+
 // Phone numbers printed in the scammers' email signatures (the 11th and 12th
 // fakes both signed off with "M: 800 555-0299"). Shown as plain text, never as a
 // tel: link -- the page must not help anyone dial the scammer. Add new ones as
@@ -246,6 +259,25 @@ export default function VerifyPage() {
                 <span className="font-mono text-[15px] text-gray-900 min-w-0">
                   <BreakableAddress address={address} />
                 </span>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-10 mb-2 text-xl md:text-2xl font-black text-gray-900">Fake website names we know about</h3>
+          <p className="mb-4 text-gray-700 text-[17px] leading-relaxed">
+            These are not ours. An email or link that ends in one of them is fake.
+          </p>
+          <ul className="space-y-3">
+            {KNOWN_FAKE_DOMAINS.map((domain) => (
+              <li
+                key={domain}
+                className="flex items-center gap-3 rounded-xl px-4 py-3"
+                style={{ background: "#FEF2F2", border: "1px solid #FECACA" }}
+              >
+                <svg className="w-5 h-5 shrink-0 text-[#B91C1C]" {...iconProps}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span className="font-mono text-[15px] text-gray-900 min-w-0 [overflow-wrap:anywhere]">{domain}</span>
               </li>
             ))}
           </ul>
