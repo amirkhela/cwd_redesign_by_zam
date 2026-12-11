@@ -334,12 +334,15 @@ export default function VerifyPage() {
           <p className="mt-4 text-gray-700 text-[17px] leading-relaxed">
             Monday to Friday, 8 AM to 6 PM Eastern. Use the number on this page, not one printed in an email.
           </p>
+          {/* support@ is answered by BST_VID_MAKER scripts/cwd_fake_check.py (every 2 minutes):
+              FAKE / REAL / NOT SURE. Keep this promise in step with that script. */}
           <p className="mt-4 text-gray-700 text-[17px] leading-relaxed">
             Forward a suspicious email to{" "}
             <a href={`mailto:${config.emails.support}`} className="text-primary-dark font-semibold underline underline-offset-2 py-3">
               <BreakableAddress address={config.emails.support} />
             </a>
-            .
+            . Our email checker writes back within a few minutes and tells you if it is{" "}
+            <strong className="text-gray-900">fake</strong>. Don&apos;t pay it while you wait.
           </p>
         </div>
       </section>
