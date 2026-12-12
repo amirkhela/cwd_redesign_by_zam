@@ -378,8 +378,8 @@ export const SEO_PACKAGES: PricingPlan[] = [
 // The Business Profile product lists the same number; change both together.
 export const GOOGLE_ADS_PLAN = {
   name: "Google Ads Management",
-  price: "$75",
-  priceValue: 75,
+  price: "$150",
+  priceValue: 150,
   note: "Per ad account, per month, CAD + HST",
   desc: "One flat fee for each Google Ads account we manage, whatever your ad budget.",
   features: [
