@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 const faq = [
   {
     q: "How much does Google Ads management cost in Toronto?",
-    a: "Our Google Ads management is $75 per ad account per month (CAD plus HST), a flat fee with no percentage-of-spend markup. Your ad budget goes entirely to Google, and our fee covers full campaign management: keyword research, ad copywriting, negative keyword expansion, bid optimization, conversion tracking, and monthly reporting. Ad spend is billed separately by Google, and we'll recommend a realistic minimum budget for Toronto campaigns based on your industry and competition.",
+    a: "Our Google Ads management is $150 per ad account per month (CAD plus HST), a flat fee with no percentage-of-spend markup. Your ad budget goes entirely to Google, and our fee covers full campaign management: keyword research, ad copywriting, negative keyword expansion, bid optimization, conversion tracking, and monthly reporting. Ad spend is billed separately by Google, and we'll recommend a realistic minimum budget for Toronto campaigns based on your industry and competition.",
   },
   {
     q: "How quickly will I see results from Google Ads?",
