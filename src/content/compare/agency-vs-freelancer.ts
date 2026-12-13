@@ -17,7 +17,7 @@ import type { Comparison } from "./types";
  * are quoted: each seller sets their own.
  *
  * help.fiverr.com refuses the refresh job's plain HTTP client (403), so every
- * source is registered `manual` in BST_VID_MAKER's money-pages registry.
+ * source is read by an ordinary Chrome (`browser` in BST_VID_MAKER's registry).
  */
 export const AGENCY_VS_FREELANCER: Comparison = {
   kind: "compare",
@@ -54,13 +54,13 @@ export const AGENCY_VS_FREELANCER: Comparison = {
       feature: "If things go wrong",
       us: "You deal with us directly, by phone or email. Refund requests are looked at case by case, based on the work done and the stage of the project.",
       them: "Fiverr's help page says you can ask to cancel an active order in its Resolution Center. The freelancer has 48 hours to accept or decline, and the order is cancelled automatically if they do not respond.",
-      source: { label: "Fiverr Help Center: How cancellations work for clients", url: "https://help.fiverr.com/hc/en-us/articles/12864193979793-How-cancellations-work-for-clients", checkedOn: "2026-10-15" },
+      source: { label: "Fiverr Help Center: How order disputes work for clients", url: "https://help.fiverr.com/hc/en-us/articles/12864193979793-How-cancellations-work-for-clients", checkedOn: "2026-10-15" },
     },
     {
       feature: "A guarantee for bigger projects",
       us: "No platform in the middle: the written quote and our refund policy are between you and us.",
       them: "Fiverr's help page says Fiverr Pro managed services come with a money-back satisfaction guarantee on eligible orders, if you ask within 14 days of the order being completed.",
-      source: { label: "Fiverr Help Center: How cancellations work for clients", url: "https://help.fiverr.com/hc/en-us/articles/12864193979793-How-cancellations-work-for-clients", checkedOn: "2026-10-15" },
+      source: { label: "Fiverr Help Center: How order disputes work for clients", url: "https://help.fiverr.com/hc/en-us/articles/12864193979793-How-cancellations-work-for-clients", checkedOn: "2026-10-15" },
     },
     {
       feature: "After launch",
@@ -117,7 +117,7 @@ export const AGENCY_VS_FREELANCER: Comparison = {
   sources: [
     { label: "Fiverr Help Center: Paying for orders, extras, or custom offers", url: "https://help.fiverr.com/hc/en-us/articles/37332672658193-Paying-for-orders-extras-or-custom-offers", checkedOn: "2026-10-15" },
     { label: "Fiverr Help Center: The complete guide to your Fiverr order", url: "https://help.fiverr.com/hc/en-us/articles/37332473202065-The-complete-guide-to-your-Fiverr-order-Statuses-and-process", checkedOn: "2026-10-15" },
-    { label: "Fiverr Help Center: How cancellations work for clients", url: "https://help.fiverr.com/hc/en-us/articles/12864193979793-How-cancellations-work-for-clients", checkedOn: "2026-10-15" },
+    { label: "Fiverr Help Center: How order disputes work for clients", url: "https://help.fiverr.com/hc/en-us/articles/12864193979793-How-cancellations-work-for-clients", checkedOn: "2026-10-15" },
     { label: "Fiverr Help Center: Price upfront", url: "https://help.fiverr.com/hc/en-us/articles/44500911930129-Price-upfront-Clear-and-predictable-pricing", checkedOn: "2026-10-15" },
   ],
   related: ["godaddy-website-builder-alternative", "wix-alternative", "squarespace-alternative"],

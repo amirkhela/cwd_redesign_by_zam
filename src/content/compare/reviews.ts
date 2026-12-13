@@ -8,8 +8,8 @@ import { REVIEWS } from "@/lib/google-reviews";
  * carousel can never drift apart. Google does not give us a per-review deep
  * link for this listing, so every quote points at the business's public Maps
  * place card (the cid, verified in a browser 2026-09-05 -- see cwd-config.ts).
- * That source is checked by a person, not a robot: Maps is JS-rendered and a
- * plain fetch cannot see the reviews.
+ * Every 30 days the money-pages job reads the whole listing through the owner's
+ * Business Profile and compares each quote with it word for word, name included.
  *
  * RE-CHECKED 2026-09-14 AGAINST GOOGLE'S OWN FULL REVIEW TEXT, and the first
  * version failed: seven of the ten quotes had been tidied -- commas added,

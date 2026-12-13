@@ -16,7 +16,7 @@ import type { Comparison } from "./types";
  *    (50 AI credits a month) is quoted because it is plain page text.
  *
  * GoDaddy's servers refuse the refresh job's plain HTTP client (403), so both
- * sources are registered `manual` in BST_VID_MAKER's money-pages registry.
+ * sources are read by an ordinary Chrome (`browser` in BST_VID_MAKER's registry).
  */
 export const GODADDY_WEBSITE_BUILDER_ALTERNATIVE: Comparison = {
   kind: "compare",

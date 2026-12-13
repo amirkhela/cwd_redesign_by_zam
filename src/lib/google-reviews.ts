@@ -11,7 +11,7 @@
  * corrected ("w websites", "streesed", "more then fair"), long reviews condensed,
  * a sentence one reviewer never wrote appended ("Great experience overall."), and
  * a review that is no longer on the listing kept. Names are as Google shows them
- * ("K", "Cristina carpio"). `reviewCount` is how many Google reviews that
+ * ("Aces", who signed as "K" until 2026, and "Cristina carpio"). `reviewCount` is how many Google reviews that
  * reviewer has written, as shown the same day. There is deliberately no date
  * field: the old relative dates ("6 days ago") were frozen in May and read as
  * fresh for months.
@@ -39,8 +39,8 @@ export const REVIEWS: GoogleReview[] = [
     text: "Working with Zam was a great experience from start to finish. Communication was clear, responsive, and professional throughout the entire website project. They were cooperative, easy to work with, and helped make the process smooth and efficient. I truly appreciate the trust and collaboration, and I’d be happy to work with Zam again in the future.",
   },
   {
-    name: "K",
-    initials: "K",
+    name: "Aces",
+    initials: "A",
     reviewCount: 1,
     text: "We chose to use Canada Web Design because they were easily contactable via phone and email. Our business was looking to create a business website and a logo. Ahmed was assigned to our project and he contacted us immediately, kept us up to date almost everyday, and asked all the questions one would expect to be asked when creating a multi page business website. The pricing was more then fair, well within what one would expect and to be very honest, much lower then I had budgeted for the project. But what did we get for the money?? Well we got a website that not only meet our needs fully but actually blew me away the first time I saw the finished project. Well above expectations. The logo design was top notch and several choices were given to us to choose the design that best met our needs. Hats off to Ahmed and the folks at Canadian Web Design. Could not be a happier customer then I am today. Looking forward to doing more business I'm the near future!! Would strongly recommend using these folks!",
   },
