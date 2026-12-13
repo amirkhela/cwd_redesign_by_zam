@@ -42,25 +42,25 @@ export const AGENCY_VS_FREELANCER: Comparison = {
       feature: "What you pay on top",
       us: "Our written quote lists the full project price before work begins.",
       them: "Fiverr's help page says it adds a service fee at checkout: 5.5% of the purchase amount, plus $3.50 on orders under $200 (amounts as written on Fiverr's page). Each payment, such as an extra or a tip, carries its own fee.",
-      source: { label: "Fiverr Help Center: Paying for orders, extras, or custom offers", url: "https://help.fiverr.com/hc/en-us/articles/37332672658193-Paying-for-orders-extras-or-custom-offers", checkedOn: "2026-10-15" },
+      source: { label: "Fiverr Help Center: Paying for orders, extras, or custom offers", url: "https://help.fiverr.com/hc/en-us/articles/37332672658193-Paying-for-orders-extras-or-custom-offers", checkedOn: "2026-12-13" },
     },
     {
       feature: "Reviewing the work",
       us: "You review the site as it is built and ask for changes before launch.",
       them: "Fiverr's help page says that after a delivery you have three days to accept it, ask for a revision or extend the review time, and the order completes automatically if you do nothing.",
-      source: { label: "Fiverr Help Center: The complete guide to your Fiverr order", url: "https://help.fiverr.com/hc/en-us/articles/37332473202065-The-complete-guide-to-your-Fiverr-order-Statuses-and-process", checkedOn: "2026-10-15" },
+      source: { label: "Fiverr Help Center: The complete guide to your Fiverr order", url: "https://help.fiverr.com/hc/en-us/articles/37332473202065-The-complete-guide-to-your-Fiverr-order-Statuses-and-process", checkedOn: "2026-12-13" },
     },
     {
       feature: "If things go wrong",
       us: "You deal with us directly, by phone or email. Refund requests are looked at case by case, based on the work done and the stage of the project.",
       them: "Fiverr's help page says you can ask to cancel an active order in its Resolution Center. The freelancer has 48 hours to accept or decline, and the order is cancelled automatically if they do not respond.",
-      source: { label: "Fiverr Help Center: How order disputes work for clients", url: "https://help.fiverr.com/hc/en-us/articles/12864193979793-How-cancellations-work-for-clients", checkedOn: "2026-10-15" },
+      source: { label: "Fiverr Help Center: How order disputes work for clients", url: "https://help.fiverr.com/hc/en-us/articles/12864193979793-How-cancellations-work-for-clients", checkedOn: "2026-12-13" },
     },
     {
       feature: "A guarantee for bigger projects",
       us: "No platform in the middle: the written quote and our refund policy are between you and us.",
       them: "Fiverr's help page says Fiverr Pro managed services come with a money-back satisfaction guarantee on eligible orders, if you ask within 14 days of the order being completed.",
-      source: { label: "Fiverr Help Center: How order disputes work for clients", url: "https://help.fiverr.com/hc/en-us/articles/12864193979793-How-cancellations-work-for-clients", checkedOn: "2026-10-15" },
+      source: { label: "Fiverr Help Center: How order disputes work for clients", url: "https://help.fiverr.com/hc/en-us/articles/12864193979793-How-cancellations-work-for-clients", checkedOn: "2026-12-13" },
     },
     {
       feature: "After launch",
@@ -72,7 +72,7 @@ export const AGENCY_VS_FREELANCER: Comparison = {
       feature: "Price",
       us: "$299 for up to 3 pages, $449 for up to 7 pages and $699 for up to 15 pages, quoted in full before work begins.",
       them: "Fiverr's help page says freelancers set their own Gig or hourly prices, so compare written quotes for the same scope.",
-      source: { label: "Fiverr Help Center: Price upfront", url: "https://help.fiverr.com/hc/en-us/articles/44500911930129-Price-upfront-Clear-and-predictable-pricing", checkedOn: "2026-10-15" },
+      source: { label: "Fiverr Help Center: Price upfront", url: "https://help.fiverr.com/hc/en-us/articles/44500911930129-Price-upfront-Clear-and-predictable-pricing", checkedOn: "2026-12-13" },
     },
   ],
   reasons: [
@@ -113,12 +113,12 @@ export const AGENCY_VS_FREELANCER: Comparison = {
   ],
   disclaimer:
     "Fiverr is a trademark of Fiverr International Ltd. Canadian Web Designs is not affiliated with, endorsed by or sponsored by Fiverr International Ltd. Statements about Fiverr on this page are drawn from Fiverr's own public help pages, linked below, and were last re-checked on the date shown. Statements about freelancers in general describe what to ask, not what any one freelancer offers. If a linked page has changed, the row it supports is out of date, not the other way round.",
-  reviewedOn: "2026-10-15",
+  reviewedOn: "2026-12-13",
   sources: [
-    { label: "Fiverr Help Center: Paying for orders, extras, or custom offers", url: "https://help.fiverr.com/hc/en-us/articles/37332672658193-Paying-for-orders-extras-or-custom-offers", checkedOn: "2026-10-15" },
-    { label: "Fiverr Help Center: The complete guide to your Fiverr order", url: "https://help.fiverr.com/hc/en-us/articles/37332473202065-The-complete-guide-to-your-Fiverr-order-Statuses-and-process", checkedOn: "2026-10-15" },
-    { label: "Fiverr Help Center: How order disputes work for clients", url: "https://help.fiverr.com/hc/en-us/articles/12864193979793-How-cancellations-work-for-clients", checkedOn: "2026-10-15" },
-    { label: "Fiverr Help Center: Price upfront", url: "https://help.fiverr.com/hc/en-us/articles/44500911930129-Price-upfront-Clear-and-predictable-pricing", checkedOn: "2026-10-15" },
+    { label: "Fiverr Help Center: Paying for orders, extras, or custom offers", url: "https://help.fiverr.com/hc/en-us/articles/37332672658193-Paying-for-orders-extras-or-custom-offers", checkedOn: "2026-12-13" },
+    { label: "Fiverr Help Center: The complete guide to your Fiverr order", url: "https://help.fiverr.com/hc/en-us/articles/37332473202065-The-complete-guide-to-your-Fiverr-order-Statuses-and-process", checkedOn: "2026-12-13" },
+    { label: "Fiverr Help Center: How order disputes work for clients", url: "https://help.fiverr.com/hc/en-us/articles/12864193979793-How-cancellations-work-for-clients", checkedOn: "2026-12-13" },
+    { label: "Fiverr Help Center: Price upfront", url: "https://help.fiverr.com/hc/en-us/articles/44500911930129-Price-upfront-Clear-and-predictable-pricing", checkedOn: "2026-12-13" },
   ],
   related: ["godaddy-website-builder-alternative", "wix-alternative", "squarespace-alternative"],
 };
