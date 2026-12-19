@@ -50,7 +50,6 @@ export default function SeoAuditForm({
           phone: form.phone,
           service: "Free SEO Audit",
           website: form.website,
-          message: `Free SEO audit request from: ${source}.`,
           source,
           recaptchaToken,
           _hp: hp,

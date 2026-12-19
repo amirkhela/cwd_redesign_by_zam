@@ -136,7 +136,6 @@ function LpForm({ heading = "Get Your Project Started" }: { heading?: string }) 
           email: form.email,
           phone: form.phone,
           service: form.service,
-          message: `Google Ads landing page lead.\nService: ${form.service || "General"}`,
           source: "google-ads-lp",
           recaptchaToken,
           _hp: hp,

@@ -46,7 +46,7 @@ export default function StartForm() {
         body: JSON.stringify({
           firstName: cut < 0 ? name : name.slice(0, cut), lastName: cut < 0 ? "" : name.slice(cut + 1),
           email: f.email, phone: f.phone, business: f.store, service: "Wholehealth Member Website", source: "wholehealth",
-          message: `Wholehealth member website: $0 upfront, $75/month plus tax.\nBest time to call: ${f.when}${slug ? `\nSample they saw: canadianwebdesigns.ca/wholehealth/preview/${slug}` : ""}${f.note.trim() ? `\n\n${f.note.trim()}` : ""}`,
+          message: `Best time to call: ${f.when}${slug ? `\nSample they saw: canadianwebdesigns.ca/wholehealth/preview/${slug}` : ""}${f.note.trim() ? `\n\n${f.note.trim()}` : ""}`,
           wh: { ...(same && (slug ? { slug } : { typed: readTyped() })), ...(same && look), when: f.when, note: f.note.trim() },
           recaptchaToken, _hp,
         }),
