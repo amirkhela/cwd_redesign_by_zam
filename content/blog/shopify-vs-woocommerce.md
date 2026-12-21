@@ -62,7 +62,7 @@ faq:
 <li>You want to avoid platform transaction fees and keep monthly costs tied to hosting.</li>
 </ul>
 
-<p>The trade-off is maintenance. WooCommerce stores need plugin updates, backups and security checks. That work is real, and it is what our <a href="/maintenance">maintenance plans</a> cover.</p>
+<p>The trade-off is maintenance. WooCommerce stores need plugin updates, backups and security checks. That work is real, and it is what our <a href="/services/website-maintenance">maintenance plans</a> cover.</p>
 
 <h2>Shopify vs WordPress: is it the same question?</h2>
 

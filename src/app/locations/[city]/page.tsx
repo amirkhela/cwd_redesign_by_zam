@@ -1,3 +1,4 @@
+import { SEO_CITIES } from "@/app/sitemap";
 import MockupHeroOffer from "@/components/MockupHeroOffer";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -599,7 +600,12 @@ export default function LocationPage({ params }: { params: { city: string } }) {
               <h2 className="text-3xl font-black text-gray-900 mb-6" style={{ lineHeight: 1.15 }}>
                 Web Design & SEO for {city} Businesses
               </h2>
-              <p className="text-gray-600 text-lg leading-relaxed mb-8">{blurb}</p>
+              <p className="text-gray-600 text-lg leading-relaxed mb-4">{blurb}</p>
+              {SEO_CITIES.includes(params.city) && (
+                <p className="text-gray-600 text-lg leading-relaxed mb-8">
+                  Already have a website? See our <Link href={`/seo/${params.city}`} className="font-bold text-[#00AADF] hover:underline">{city} SEO services</Link>.
+                </p>
+              )}
               <h3 className="text-xl font-black text-gray-900 mb-4">Industries We Serve in {city}</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {industries.map((ind) => (

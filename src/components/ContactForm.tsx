@@ -1,12 +1,15 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { getConfig } from "@/lib/client-config";
-import { trackLead } from "@/lib/analytics";
+import { trackEvent, trackLead } from "@/lib/analytics";
 import { getRecaptchaToken, loadRecaptcha } from "@/lib/recaptcha";
 
 const config = getConfig();
-const services = [...config.services.map((s) => s.title), "Other"];
+// Careers links here as /contact#careers. A job application is not a sales lead, so it
+// gets its own GA4 event instead of generate_lead. Same text is checked in api/contact.
+const JOB = "Job application";
+const services = [...config.services.map((s) => s.title), JOB, "Other"];
 
 const inputClass =
   "w-full px-4 py-3 min-h-[44px] rounded-xl outline-none transition-all duration-200 text-gray-900 placeholder:text-gray-400 font-medium"
@@ -16,6 +19,11 @@ export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(false);
+  const [service, setService] = useState("");
+
+  useEffect(() => {
+    if (window.location.hash === "#careers") setService(JOB);
+  }, []);
 
   const handleSubmit = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -39,7 +47,10 @@ export default function ContactForm() {
 
       if (response.ok) {
         const result = await response.json().catch(() => ({}));
-        if (result.counted !== false) trackLead("contact-page");
+        if (result.counted !== false) {
+          if (data.service === JOB) trackEvent("job_application", { form_id: "contact-page" });
+          else trackLead("contact-page");
+        }
         setSubmitted(true);
       } else {
         setError(true);
@@ -107,7 +118,7 @@ export default function ContactForm() {
           <label htmlFor="service" className="block text-sm font-semibold text-gray-700 mb-1.5">
             Service Interested In
           </label>
-          <select id="service" name="service" className={inputClass}>
+          <select id="service" name="service" value={service} onChange={(e) => setService(e.target.value)} className={inputClass}>
             <option value="">Select a service</option>
             {services.map((s) => (
               <option key={s} value={s}>{s}</option>

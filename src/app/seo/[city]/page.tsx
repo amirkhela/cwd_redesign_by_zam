@@ -26,6 +26,10 @@ type CityData = {
   metaDescription?: string;
   /** Optional city-only sections (rendered after "Why ... Hyper-Local SEO") so the page isn't just the shared template. */
   localSections?: { heading: string; paragraphs: string[]; bullets?: string[] }[];
+  /** Optional H1 place name, when the plain city name is ambiguous (London, Ontario). */
+  heroName?: string;
+  /** Optional replacement for the "Days to Page 1" stat. */
+  fourthStat?: { value: string; label: string };
 };
 
 const cities: Record<string, CityData> = {
@@ -308,19 +312,62 @@ const cities: Record<string, CityData> = {
   },
   london: {
     name: "London",
+    // Rewritten 2026-12-21 from this page's own Search Console queries (28 days): seo london ontario pos 6.4,
+    // search engine optimization london ontario 24, seo services london ontario 27, seo agency london ontario 34.
+    // Volumes: SE Ranking Canada, Dec 2026.
+    heroName: "London, Ontario",
+    metaTitle: "SEO London Ontario | Search Engine Optimization Services",
+    metaDescription: "SEO for London, Ontario businesses: Google Business Profile, local pages and citations, from $250 a month on a 12-month plan. Free SEO audit.",
+    fourthStat: { value: "Monthly", label: "Ranking Reports" },
     province: "ON",
-    blurb: "London, Ontario is a city of 400,000+ with remarkable diversity — Western University, Fanshawe College, one of Canada's largest hospital networks (London Health Sciences Centre), manufacturers, trades professionals, lawyers, and entrepreneurs. London's SEO-specific terms are genuinely accessible: 'seo london' and 'london seo' each draw 260 monthly searches at a difficulty of just 19–24, while 'seo company london' sees 90 searches at difficulty 50. Web design terms carry more competition — 'web design london' and 'website design london' see 170 searches each at difficulty 54–59 — so SEO-led campaigns move faster than web-design-led ones. The 'london ontario' geographic qualifier is essential in all SEO work to differentiate from London, UK searches. Businesses in healthcare, legal, trades, retail, and professional services consistently see strong results from London, Ontario SEO.",
+    blurb: "London is a city of more than 400,000 people and the main centre for healthcare, education and professional services in southwestern Ontario. Western University, Fanshawe College and London Health Sciences Centre are here, along with a long list of manufacturers, trades, clinics and law firms that all depend on being found locally. In Canada, 'seo london ontario' and 'search engine optimization london ontario' are each searched about 390 times a month, with difficulty scores of 16 and 30 out of 100. That is far easier than Toronto, so a London business with a clear website, a complete Google profile and steady reviews has a fair chance to compete.",
     population: "400,000+",
     difficulty: "Low-Med",
-    volume: "260+",
+    volume: "390+",
     neighbourhoods: ["Downtown London", "Old North", "Byron", "Lambeth", "White Oaks", "Argyle", "Hyde Park", "Masonville"],
     industries: ["Healthcare & Medical", "Legal Services", "Education & Training", "Manufacturing", "Contractors & Trades", "Retail & Hospitality"],
+    localSections: [
+      {
+        heading: "How London, Ontario customers search",
+        paragraphs: [
+          "There are two Londons, and Google has to work out which one you mean. That is why so many people here type 'london ontario' in full. In our own Search Console data, most of the searches that bring up this page include the word 'Ontario'.",
+          "If your website only says 'London', you leave Google guessing. We put the full place name where it counts: page titles, headings, your address, your business schema and every directory that lists you. Your Google Business Profile then confirms the same details.",
+          "People also search by area. Someone in Byron or Masonville may look for a dentist near them, not across the city. If you serve several areas, each one needs real information about the work you do there, not a copied page with the name swapped.",
+        ],
+      },
+      {
+        heading: "What our London SEO services include",
+        paragraphs: ["Prices are in Canadian dollars plus HST. Multi-location and ecommerce SEO is quoted separately."],
+        bullets: [
+          "Starter SEO, $299 a month ($250 a month on a 12-month plan): local keyword research for London and the areas you serve, on-page SEO on up to 5 pages, 4 blog posts a month, 10 local citations, a free technical audit and a monthly ranking report.",
+          "Growth SEO, $399 a month: 50+ target keywords, on-page SEO on every page, 6 articles a month, 20 local citations, link building, weekly ranking updates and a dedicated account manager.",
+        ],
+      },
+      {
+        heading: "What we check first in a London SEO audit",
+        paragraphs: ["The audit is free and you keep the findings whether or not you hire us. We start with the things that most often hold a local site back:"],
+        bullets: [
+          "Whether Google has indexed your main service pages, and which searches they already appear for.",
+          "Whether your site clearly says London, Ontario, or could be mistaken for London in the UK.",
+          "Your Google Business Profile: main category, services, service area, photos and recent reviews.",
+          "Whether your name, address and phone number match on every directory.",
+          "Technical basics: mobile speed, broken links, duplicate titles and pages that compete with each other.",
+        ],
+      },
+      {
+        heading: "Serving St. Thomas, Strathroy, Woodstock and Ingersoll",
+        paragraphs: [
+          "Many London businesses also work in St. Thomas, Strathroy, Woodstock, Ingersoll and the rest of Middlesex, Elgin and Oxford counties. Google treats each town as its own place, so ranking in London does not carry over by itself. If you do steady work in a town, we build a page for it with the services you offer there and how quickly you can reach it.",
+        ],
+      },
+    ],
     faq: [
-      { q: "Why does London Ontario SEO need the 'Ontario' qualifier?", a: "London, Ontario competes with London, UK in global search results. Without the Ontario qualifier in your SEO strategy — in content, titles, schema markup, and citations — Google may not confidently identify your business as serving London, Ontario specifically. We bake the Ontario qualifier into all optimization work." },
-      { q: "How competitive is London Ontario SEO?", a: "'Seo london' and 'london seo' each sit at a difficulty of 19–24 with 260 monthly searches — genuinely accessible. 'Seo company london' is a bit tougher at difficulty 50 with 90 searches. Most business categories have realistic page 1 positions, particularly for neighbourhood-specific searches and category + 'london ontario' combinations." },
-      { q: "Should a London business target SEO or web design keywords first?", a: "SEO terms are the faster win — 'seo london' and 'london seo' (difficulty 19–24) are considerably more accessible than 'web design london' and 'website design london' (difficulty 54–59), even though the design terms carry solid volume at 170 searches/month each." },
-      { q: "Do you serve St. Thomas, Strathroy, and other surrounding communities?", a: "Yes — we build location-specific strategies for London and the surrounding region: St. Thomas, Strathroy, Woodstock, Ingersoll, and Middlesex County. Each community has its own keyword landscape worth targeting separately from London proper." },
-      { q: "How long does London Ontario SEO take to show results?", a: "For the more accessible SEO-specific terms (difficulty 19–24), most clients see page 1 movement in 60–90 days. The higher-difficulty web-design terms (54–59) typically take 4–6 months of consistent optimization." },
+      { q: "How much does SEO cost in London, Ontario?", a: "Our plans are $299 a month (Starter SEO) or $399 a month (Growth SEO), plus HST, month to month. Starter SEO is $250 a month on a 12-month plan. Multi-location and ecommerce SEO is quoted separately after a free audit." },
+      { q: "How long does SEO take in London, Ontario?", a: "Low-competition local searches often start to move within a few months, with steadier gains over 6 to 12 months. Nobody can honestly promise a ranking or a date, so we report what has moved every month." },
+      { q: "Why does my website need to say 'London, Ontario' and not just 'London'?", a: "Because London, UK is a much bigger place online. Using the full name in your titles, headings, address and directory listings helps Google and your customers see which London you serve." },
+      { q: "Do you have an office in London, Ontario?", a: "No. Our offices are in Toronto and Brampton, and we work with London businesses by phone, email and video call. SEO work is done online, so you get the same service and reports." },
+      { q: "Can a business in St. Thomas or Strathroy rank in London searches?", a: "In the regular search results, yes, with a useful page about the work you do in London. In the map results, distance matters a lot, so you will show most often to people close to your address." },
+      { q: "Is a free SEO audit really free?", a: "Yes. Send us your website and we check what is holding it back, then tell you what we would fix first. There is no charge and no obligation to buy a plan." },
     ],
   },
   ladner: {
@@ -425,7 +472,7 @@ export default async function SeoCityPage({ params }: { params: Promise<{ city: 
             <SeoAuditHeroOffer className="!mt-0 !mb-6" />
 
             <h1 className="hero-fade-up-1 font-black text-white mb-5" style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", lineHeight: 1.05 }}>
-              {data.name}{" "}<span className="gradient-text-animated">SEO Services</span>
+              {data.heroName ?? data.name}{" "}<span className="gradient-text-animated">SEO Services</span>
             </h1>
             <p className="hero-fade-up-2 text-xl text-white/60 leading-relaxed mb-8">
               Rank on the first page of Google in {data.name}. Get more calls, leads, and customers
@@ -489,7 +536,7 @@ export default async function SeoCityPage({ params }: { params: Promise<{ city: 
                 { value: reviewCountPlus(config.reviewCount), label: "Google Reviews" },
                 { value: data.population, label: `${data.name} Population` },
                 { value: data.difficulty, label: "Keyword Difficulty" },
-                { value: "60–120", label: "Days to Page 1" },
+                data.fourthStat ?? { value: "60–120", label: "Days to Page 1" },
               ].map((s) => (
                 <div key={s.label}>
                   <p className="text-3xl font-black text-gray-900 mb-1">{s.value}</p>
@@ -613,6 +660,7 @@ export default async function SeoCityPage({ params }: { params: Promise<{ city: 
               { name: "SEO Halifax", slug: "halifax" },
               { name: "SEO Kitchener", slug: "kitchener" },
               { name: "SEO Barrie", slug: "barrie" },
+              { name: "SEO London", slug: "london" },
             ].filter((c) => c.slug !== city).map((c) => (
               <Link key={c.slug} href={`/seo/${c.slug}`} className="px-4 py-2 rounded-xl text-sm font-semibold text-[#00AADF] border border-[#00AADF]/30 hover:bg-[#00AADF] hover:text-white transition-all duration-200">{c.name}</Link>
             ))}

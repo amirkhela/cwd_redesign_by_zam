@@ -47,7 +47,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Its own date, not CONTENT_UPDATED: the page did not exist on 2026-08-29.
     // Move it when the list of known fake addresses changes.
     { url: `${BASE_URL}/verify`, lastModified: new Date("2026-09-24T00:00:00.000Z"), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE_URL}/maintenance`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/web-design-company`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/web-design-agency`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/web-designers-near-me`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
@@ -84,7 +83,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const servicePages: MetadataRoute.Sitemap = config.services.map((service) => ({
     url: `${BASE_URL}/services/${service.slug}`,
-    lastModified: now,
+    // /maintenance was merged into this page on 2026-12-21.
+    lastModified: service.slug === "website-maintenance" ? new Date("2026-12-21T00:00:00.000Z") : now,
     changeFrequency: "monthly" as const,
     priority: 0.9,
   }));
@@ -106,7 +106,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const seoCityPages: MetadataRoute.Sitemap = SEO_CITIES.map((city) => ({
     url: `${BASE_URL}/seo/${city}`,
-    lastModified: now,
+    // London was rewritten on 2026-12-21.
+    lastModified: city === "london" ? new Date("2026-12-21T00:00:00.000Z") : now,
     changeFrequency: "monthly" as const,
     priority: 0.85,
   }));

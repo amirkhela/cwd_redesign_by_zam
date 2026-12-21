@@ -106,6 +106,8 @@ export async function POST(request: NextRequest) {
   const isAudit = service === "Free SEO Audit";
   // StartForm on /wholehealth: $0 upfront, $75/month. They were promised a call, so it stands out.
   const isWholehealth = source === "wholehealth";
+  // Picked in the /contact form (preselected from /careers). Not a sales lead: no sales reply.
+  const isJob = service === "Job application";
 
   // lastName is optional: the free-mockup form sends one "Full name" field.
   const fullName = `${firstName || ""} ${lastName || ""}`.trim();
@@ -212,6 +214,8 @@ Email:   ${email}${phone ? `\nPhone:   ${phone}` : ""}${service ? `\nService: ${
     // The member offer has fixed terms, so its reply is fixed words and never a model's.
     const aiBody = isWholehealth
       ? `Hi ${firstName},\n\nThanks, we have your request${business ? ` for ${business}` : ""}. We'll call you to pick the day. On that day we talk in the morning, build while you work, and look at your new website together in the evening.\n\nThe member price is $0 upfront and $75 a month plus tax. That covers the design, hosting, your domain and updates.\n\nQuestions before then? Call 647-689-6069 or reply to this email.\n\nThe Canadian Web Designs Team`
+      : isJob
+      ? `Hi ${firstName},\n\nThanks for your interest in working with us. We have your message. We review every application and reach out within 5 business days when a role matches your background.\n\nThe Canadian Web Designs Team`
       : await generateAiReply(firstName, service || "", message);
     if (aiBody) {
       try {

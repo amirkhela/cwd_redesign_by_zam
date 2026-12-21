@@ -82,7 +82,7 @@ const AI_AGENTS_ALLOWED = ["ChatGPT-User", "OAI-SearchBot", "Claude-User", "Clau
 const PAGES_QUICK = ["/", "/who-we-are", "/contact", "/locations/toronto", "/locations/brampton", "/seo/toronto", "/seo/brampton", "/services/seo"];
 const PAGES_FULL = [
   "/", "/who-we-are", "/our-story", "/portfolio", "/contact", "/careers", "/testimonials", "/faq",
-  "/maintenance", "/web-design-company", "/web-design-agency", "/blog",
+  "/services/website-maintenance", "/web-design-company", "/web-design-agency", "/blog",
   "/locations/toronto", "/locations/brampton", "/locations/north-york", "/locations/surrey",
   "/locations/victoria", "/locations/calgary", "/locations/vancouver", "/locations/hamilton",
   "/seo/toronto", "/seo/brampton", "/seo/burnaby", "/seo/mississauga", "/seo/north-york",

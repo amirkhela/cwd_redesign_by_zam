@@ -147,7 +147,7 @@ export default function CareersPage() {
                     <span className="text-sm text-primary font-medium">{job.type}</span>
                   </div>
                   <Link
-                    href="/contact"
+                    href="/contact#careers"
                     className="inline-block bg-primary text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-primary/90 transition-colors text-center"
                   >
                     Apply Now →
@@ -229,7 +229,7 @@ export default function CareersPage() {
             We&apos;re always looking for talented people. Send us your portfolio and tell us how you&apos;d contribute to the team.
           </p>
           <Link
-            href="/contact"
+            href="/contact#careers"
             className="inline-block bg-primary text-white font-semibold px-8 py-4 rounded-xl hover:bg-primary/90 transition-colors text-lg"
           >
             Get in Touch

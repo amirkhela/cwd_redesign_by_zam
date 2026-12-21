@@ -189,6 +189,7 @@ export default function ServicePage() {
               { name: "SEO Kitchener", slug: "kitchener" },
               { name: "SEO Oshawa", slug: "oshawa" },
               { name: "SEO Vaughan", slug: "vaughan" },
+              { name: "SEO London", slug: "london" },
               { name: "SEO Saskatoon", slug: "saskatoon" },
               { name: "SEO Montreal", slug: "montreal" },
               { name: "SEO Ladner", slug: "ladner" },

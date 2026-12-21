@@ -234,7 +234,7 @@ export default function WordPressWebsiteDesignPage() {
                   { label: "How Much Does a WordPress Website Cost?", href: "/blog/how-much-does-a-wordpress-website-cost" },
                   { label: "10 Reasons to Choose WordPress as Your CMS", href: "/blog/10-reasons-to-choose-wordpress-as-your-cms" },
                   { label: "How Do I Create a WordPress Website?", href: "/blog/how-do-i-create-a-wordpress-website" },
-                  { label: "WordPress Maintenance Plans", href: "/maintenance" },
+                  { label: "WordPress Maintenance Plans", href: "/services/website-maintenance" },
                 ].map((r) => (
                   <Link key={r.href} href={r.href} className="flex items-center gap-2 bg-white rounded-xl px-4 py-3 border border-gray-100 hover:border-[#00AADF]/40 transition-colors" style={{ boxShadow: "0 1px 6px rgba(0,0,0,0.04)" }}>
                     <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: "#00AADF" }} />
@@ -326,7 +326,7 @@ export default function WordPressWebsiteDesignPage() {
           <p className="text-center text-sm text-gray-500 mb-2">Coming from a hosted builder? See how a site you own compares in our <Link href="/squarespace-alternative" className="text-[#00AADF] font-semibold hover:underline">Squarespace alternative</Link>, <Link href="/wix-alternative" className="text-[#00AADF] font-semibold hover:underline">Wix alternative</Link> and <Link href="/godaddy-website-builder-alternative" className="text-[#00AADF] font-semibold hover:underline">GoDaddy Website Builder alternative</Link> pages.</p>
           <p className="text-center text-sm text-gray-500 mb-5">Pair your WordPress site with our other services:</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/maintenance" className="px-4 py-2 rounded-xl text-sm font-bold text-white transition-all duration-200" style={{ background: "linear-gradient(135deg, #003B6F, #00AADF)" }}>WordPress Maintenance ↗</Link>
+            <Link href="/services/website-maintenance" className="px-4 py-2 rounded-xl text-sm font-bold text-white transition-all duration-200" style={{ background: "linear-gradient(135deg, #003B6F, #00AADF)" }}>WordPress Maintenance ↗</Link>
             {[
               { name: "SEO Services", href: "/services/seo" },
               { name: "Shopify Design", href: "/services/shopify-website-design" },

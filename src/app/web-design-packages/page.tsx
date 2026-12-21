@@ -212,7 +212,7 @@ export default function WebDesignPackagesPage() {
             See every SEO plan and term on our{" "}
             <Link href="/seo-packages" className="font-bold text-[#00AADF] hover:underline">SEO packages page</Link>. Need a logo only?
             See our <Link href="/services/graphic-design" className="font-bold text-[#00AADF] hover:underline">logo and branding packages</Link>, and keep
-            your site updated with <Link href="/maintenance" className="font-bold text-[#00AADF] hover:underline">maintenance from $25 a month</Link>.
+            your site updated with <Link href="/services/website-maintenance" className="font-bold text-[#00AADF] hover:underline">maintenance from $25 a month</Link>.
           </p>
         </div>
       </section>
