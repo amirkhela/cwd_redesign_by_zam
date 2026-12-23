@@ -72,6 +72,7 @@ const KNOWN_FAKE_DOMAINS = [
   "canadianwebdesigns.live",
   "canadianwebsitedesign.live",
   "canadianwebsitedesigns.live",
+  "canadianwebdesigns.sbs",
 ];
 
 // Phone numbers printed in the scammers' email signatures (the 11th and 12th
