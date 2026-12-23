@@ -58,6 +58,7 @@ const KNOWN_FAKE_ADDRESSES = [
   "amirkhela.canadianwebdesign@gmail.com",
   "amirkhela@canadianwebdesign.online",
   "amir.canadianwebdesigns.au.ca@gmail.com",
+  "sales@canadianwebdesigns.sbs",
 ];
 
 // Look-alike DOMAINS that are not ours. Any email or link ending in one is fake,
