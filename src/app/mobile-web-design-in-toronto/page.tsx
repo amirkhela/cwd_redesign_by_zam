@@ -384,7 +384,7 @@ export default function MobileWebDesignTorontoPage() {
             {[
               { name: "Web Design Toronto", href: "/locations/toronto" },
               { name: "SEO Toronto", href: "/seo/toronto" },
-              { name: "Website Maintenance", href: "/maintenance" },
+              { name: "Website Maintenance", href: "/services/website-maintenance" },
               { name: "Web Designers Near Me", href: "/web-designers-near-me" },
               { name: "Web Design Canada", href: "/" },
             ].map((c) => (

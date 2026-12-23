@@ -50,11 +50,12 @@ export default function MockupRequestForm({ source = "free-website-mockup" }: { 
           service: "Free Website Mockup",
           business: form.business,
           website: form.website,
-          message:
-            `Free website mockup + quote request.\n\n` +
-            `Industry: ${form.industry || "Not given"}\n\n` +
-            `Services they offer:\n${form.services || "Not given"}\n\n` +
-            `What the new site should do:\n${form.goals || "Not given"}`,
+          // Only what they typed: empty answers are left out of the lead email.
+          message: [
+            form.industry.trim() && `Industry: ${form.industry.trim()}`,
+            form.services.trim() && `Services they offer:\n${form.services.trim()}`,
+            form.goals.trim() && `What the new site should do:\n${form.goals.trim()}`,
+          ].filter(Boolean).join("\n\n"),
           source,
           recaptchaToken,
           _hp: hp,

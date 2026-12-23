@@ -33,7 +33,6 @@ export default function HeroQuoteForm({ source = "homepage" }: { source?: string
           ...(/\.[a-z]{2,}/i.test(form.business) && !/\s/.test(form.business.trim())
             ? { website: form.business }
             : { business: form.business }),
-          message: `Quick quote + free mockup request from: ${source}.\n\nService: ${form.service || "General Inquiry"}`,
           source,
           recaptchaToken,
           _hp: hp,

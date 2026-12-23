@@ -29,7 +29,7 @@ const mainPages = [
 
 const landingPages = [
   { href: "/seo", label: "SEO Services" },
-  { href: "/maintenance", label: "Website Maintenance" },
+  { href: "/services/website-maintenance", label: "Website Maintenance" },
   { href: "/web-design-company", label: "Web Design Company" },
   { href: "/web-design-agency", label: "Web Design Agency" },
   { href: "/web-designers-near-me", label: "Web Designers Near Me" },

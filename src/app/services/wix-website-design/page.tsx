@@ -330,7 +330,7 @@ export default function WixWebsiteDesignPage() {
               { name: "Shopify Design", href: "/services/shopify-website-design" },
               { name: "SEO Services", href: "/services/seo" },
               { name: "Web Design & Development", href: "/services/web-design-development" },
-              { name: "Website Maintenance", href: "/maintenance" },
+              { name: "Website Maintenance", href: "/services/website-maintenance" },
             ].map((s) => (
               <Link key={s.href} href={s.href} className="px-4 py-2 rounded-xl text-sm font-semibold text-[#00AADF] border border-[#00AADF]/30 hover:bg-[#00AADF] hover:text-white transition-all duration-200">{s.name}</Link>
             ))}

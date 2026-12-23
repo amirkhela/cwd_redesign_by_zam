@@ -22,32 +22,34 @@ export const metadata: Metadata = {
   },
 };
 
+// One list for the visible FAQ and the FAQPage schema. /maintenance was merged into this
+// page on 2026-12-21 (301 in next.config.mjs); answers follow MAINTENANCE_PLANS.
+const faq = [
+  { q: "What does a website maintenance plan include?", a: "Every plan includes software and plugin updates, off-site backups, uptime monitoring and security scanning. Standard Care adds daily backups, content updates, malware removal and monthly reporting, and Pro Care adds a staging site, more content time and priority support." },
+  { q: "How much does website maintenance cost in Canada?", a: "Our plans are $25, $50 or $75 a month, plus HST, month to month with no long-term contract and no setup fee. Hosting is not included; add our Hosting Plan for $199 a year or keep your current host. High-traffic and multi-site plans are quoted." },
+  { q: "Do you maintain websites you did not build?", a: "Yes, we maintain websites built by other agencies or developers. We perform a full audit of your existing site before onboarding to identify any security or performance issues." },
+  { q: "What happens if my website is hacked?", a: "We isolate the problem, remove the malicious code, restore a clean backup where needed and close the gap that let it in. Malware removal is included in Standard Care and Pro Care." },
+  { q: "What happens if my website goes down?", a: "We monitor your website 24/7. If it goes down, we are alerted and start work on getting it back online." },
+  { q: "How often do you back up my website?", a: "Weekly on Basic Care, and daily with 30 days of backups kept on Standard Care and Pro Care. Backups are stored off-site, away from your hosting." },
+  { q: "Do you offer website maintenance near me?", a: "Yes. We maintain websites for businesses across Canada, including Toronto, Mississauga, Brampton, Vancouver, Calgary, Ottawa and Winnipeg. The work is done remotely, so you get the same service wherever you are." },
+];
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What does a website maintenance plan include?",
-      acceptedAnswer: { "@type": "Answer", text: "Every plan includes software and plugin updates, off-site backups, uptime monitoring and security scanning. Standard Care adds daily backups, content updates, malware removal and monthly reporting, and Pro Care adds a staging site, more content time and priority support." },
-    },
-    {
-      "@type": "Question",
-      name: "How much does website maintenance cost in Canada?",
-      acceptedAnswer: { "@type": "Answer", text: "Our plans are $25, $50 or $75 a month, plus HST, month to month with no long-term contract and no setup fee. Hosting is not included; add our Hosting Plan for $199 a year or keep your current host. High-traffic and multi-site plans are quoted." },
-    },
-    {
-      "@type": "Question",
-      name: "What happens if my website goes down?",
-      acceptedAnswer: { "@type": "Answer", text: "We monitor your website 24/7 for downtime. If your site goes down, we are alerted immediately and work to restore it as quickly as possible — typically within minutes for hosting-related issues." },
-    },
-    {
-      "@type": "Question",
-      name: "Do you maintain websites you did not build?",
-      acceptedAnswer: { "@type": "Answer", text: "Yes, we maintain websites built by other agencies or developers. We perform a full audit of your existing site before onboarding to identify any security or performance issues." },
-    },
-  ],
+  mainEntity: faq.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
 };
+
+const platforms = [
+  { title: "WordPress Websites", body: "Core, plugin and theme updates, including WooCommerce stores where updates have to be done in the right order." },
+  { title: "Shopify Stores", body: "Theme updates, app compatibility checks and speed work, so your storefront and checkout keep running properly." },
+  { title: "Webflow and Custom Sites", body: "Backups, monitoring, code updates and content changes for websites that are not on WordPress." },
+  { title: "More Than One Website", body: "Several websites or locations under one account, with one point of contact. These plans are quoted." },
+];
 
 const whyItems = [
   { icon: "🔒", title: "Security Threats Are Constant", body: "Over 30,000 websites are hacked every day. Outdated plugins and CMS software are the #1 attack vector. Regular updates are the single most effective security measure you can take." },
@@ -76,6 +78,26 @@ export default function ServicePage() {
           <p className="text-center text-xs text-gray-400 mt-6">
             Prices in Canadian dollars, plus HST. Hosting is not included: add our Hosting Plan for $199/year or keep your current host. High-traffic and multi-site plans are quoted.
           </p>
+        </div>
+      </section>
+
+      {/* ── Platforms (from the old /maintenance page) ── */}
+      <section className="py-20 bg-white border-t border-gray-100">
+        <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-black text-gray-900 mb-4">Website Maintenance Services for Every Platform</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto text-lg leading-relaxed">
+              We look after websites we built and websites built by someone else.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-5xl mx-auto">
+            {platforms.map((p) => (
+              <div key={p.title} className="bg-gray-50 rounded-2xl p-7 border border-gray-100">
+                <h3 className="text-lg font-black text-gray-900 mb-2">{p.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{p.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -133,6 +155,21 @@ export default function ServicePage() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── FAQ ── */}
+      <section className="py-20 bg-white border-t border-gray-100">
+        <div className="max-w-3xl mx-auto px-6 lg:px-8">
+          <h2 className="text-3xl font-black text-gray-900 mb-10 text-center">Website Maintenance: Common Questions</h2>
+          <div className="space-y-4">
+            {faq.map(({ q, a }) => (
+              <div key={q} className="bg-gray-50 rounded-2xl p-7 border border-gray-100">
+                <h3 className="font-black text-gray-900 text-lg mb-3">{q}</h3>
+                <p className="text-gray-600 leading-relaxed text-sm">{a}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

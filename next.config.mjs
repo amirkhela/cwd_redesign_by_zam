@@ -98,6 +98,11 @@ const nextConfig = {
         destination: "/services/website-maintenance",
         permanent: true,
       },
+      {
+        source: "/maintenance",
+        destination: "/services/website-maintenance",
+        permanent: true,
+      },
 
       // terms-conditions without 'and'
       {

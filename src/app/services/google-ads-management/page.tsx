@@ -358,6 +358,9 @@ export default function GoogleAdsManagementPage() {
             ))}
           </div>
           <p className="text-center text-gray-400 text-sm">Month-to-month, no contract. Ad spend is billed directly by Google, separate from our management fee.</p>
+          <p className="text-center text-gray-600 text-sm mt-3">
+            Not sure what to spend on ads? Read our <Link href="/blog/google-ads-budget-guide" className="font-bold text-[#00AADF] hover:underline">Google Ads budget guide for small business</Link>.
+          </p>
         </div>
       </section>
 

@@ -143,7 +143,7 @@ ${brandingPackages}
 
 ${seoPackages}
 
-[Website maintenance plans](${base}/maintenance), monthly, hosting not included:
+[Website maintenance plans](${base}/services/website-maintenance), monthly, hosting not included:
 
 ${maintenancePlans}
 

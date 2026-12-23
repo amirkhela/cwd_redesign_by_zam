@@ -160,7 +160,7 @@ export default function SeoHubPage() {
               { name: "Web Design & Development", href: "/services/web-design-development" },
               { name: "Google Ads Management", href: "/services/google-ads-management" },
               { name: "WordPress Design", href: "/services/wordpress-website-design" },
-              { name: "Website Maintenance", href: "/maintenance" },
+              { name: "Website Maintenance", href: "/services/website-maintenance" },
             ].map((s) => (
               <Link key={s.href} href={s.href} className="px-4 py-2 rounded-xl text-sm font-semibold text-[#00AADF] border border-[#00AADF]/30 hover:bg-[#00AADF] hover:text-white transition-all duration-200">{s.name}</Link>
             ))}

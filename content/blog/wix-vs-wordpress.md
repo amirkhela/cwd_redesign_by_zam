@@ -62,7 +62,7 @@ faq:
 <li>You want to sell online with a larger catalogue (WooCommerce).</li>
 </ul>
 
-<p>The trade-off is upkeep. WordPress needs core, theme and plugin updates and backups. If nobody does that, the site slows down and becomes a security risk. That is the job our <a href="/maintenance">maintenance plans</a> cover.</p>
+<p>The trade-off is upkeep. WordPress needs core, theme and plugin updates and backups. If nobody does that, the site slows down and becomes a security risk. That is the job our <a href="/services/website-maintenance">maintenance plans</a> cover.</p>
 
 <h2>Cost in Canada</h2>
 

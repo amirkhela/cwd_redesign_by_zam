@@ -125,7 +125,7 @@ export const megaMenu: Record<string, MegaPanel> = {
         links: [
           { label: "Web Design Packages", href: "/web-design-packages" },
           { label: "SEO Packages", href: "/seo-packages" },
-          { label: "Maintenance Plans", href: "/maintenance" },
+          { label: "Maintenance Plans", href: "/services/website-maintenance#maintenance-plans" },
           { label: "Free Website Mockup", href: "/free-website-mockup" },
         ],
       },
