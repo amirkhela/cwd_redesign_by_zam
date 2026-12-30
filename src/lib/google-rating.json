@@ -6,5 +6,11 @@
   "url": "https://maps.google.com/?cid=1764590269626849918",
   "rating": 4.8,
   "reviewCount": 200,
-  "readOn": "2026-12-30"
+  "readOn": "2026-12-30",
+  "recent": {
+    "months": 12,
+    "rating": 5.0,
+    "reviewCount": 22,
+    "readOn": "2026-12-30"
+  }
 }
