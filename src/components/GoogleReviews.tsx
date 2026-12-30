@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { getConfig, reviewCountPlus } from "@/lib/client-config";
 import { REVIEWS } from "@/lib/google-reviews";
+import { recentRating } from "@/lib/recent-rating";
 
 const config = getConfig();
+const recent = recentRating();
 
 const GOOGLE_REVIEWS_URL =
   "https://www.google.com/search?sca_esv=7cb5a2c0938f91b5&sxsrf=AE3TifNVRInV8cLPiyXZkNVTBmZTuDcI2A:1764181967881&si=AMgyJEtREmoPL4P1I5IDCfuA8gybfVI2d5Uj7QMwYCZHKDZ-E4ANFCn-s5tGym7fWOnvrekDwyaJXe9kVmC58TfStVuDllEdaVzPCLJ_aF8sOGbdgqU6vBD-BTu76PcuUVcv8FswaRuJbmZU-tWhnw9EWY1PSSa3Ig%3D%3D&q=Canadian+Web+Designs+Reviews&sa=X&ved=2ahUKEwiT6Y78uZCRAxU4IDQIHTijNvcQ0bkNegQIMhAE&biw=1600&bih=732&dpr=1.2";
@@ -49,6 +51,18 @@ function Stars({ size = 16 }: { size?: number }) {
           <path fill="#FBBC05" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
         </svg>
       ))}
+    </div>
+  );
+}
+
+function RatingFigure({ value, label }: { value: string; label: string }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+      <span style={{ fontSize: 48, fontWeight: 800, color: "#202124", lineHeight: 1 }}>{value}</span>
+      <div style={{ textAlign: "left" }}>
+        <Stars size={24} />
+        <p style={{ margin: "5px 0 0", fontSize: 13, color: "#70757a" }}>{label}</p>
+      </div>
     </div>
   );
 }
@@ -156,15 +170,18 @@ export default function GoogleReviews() {
               Google Reviews
             </span>
           </div>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 14 }}>
-            <span style={{ fontSize: 48, fontWeight: 800, color: "#202124", lineHeight: 1 }}>{config.rating}</span>
-            <div style={{ textAlign: "left" }}>
-              <Stars size={24} />
-              <p style={{ margin: "5px 0 0", fontSize: 13, color: "#70757a" }}>
-                Based on {reviewCountPlus(config.reviewCount)} reviews
-              </p>
-            </div>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "20px 44px" }}>
+            <RatingFigure
+              value={String(config.rating)}
+              label={`${recent ? "All time, " : "Based on "}${reviewCountPlus(config.reviewCount)} reviews`}
+            />
+            {recent && <RatingFigure value={recent.rating} label={recent.label} />}
           </div>
+          {recent && (
+            <p style={{ margin: "14px 0 0", fontSize: 12, color: "#70757a" }}>
+              Read from our Google listing on {recent.readOn}
+            </p>
+          )}
         </div>
 
         {/* Widget box */}
